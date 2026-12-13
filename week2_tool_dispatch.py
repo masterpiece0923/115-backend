@@ -1,9 +1,3 @@
-"""流程（兩筆 API 交易）：
-1. 第一次呼叫帶 tools，取得模型建議的 tool_calls
-2. 程式依 name / arguments 實際執行 http_get
-3. 把結果以 role: "tool" 回填（tool_call_id 對應第一次的 id）
-4. 第二次呼叫不帶 tools，取得最終 content
-"""
 import json
 import os
 from pathlib import Path
