@@ -94,7 +94,6 @@ def dispatch(name, arguments):
     if tool is None:
         return fail(name, "unknown_tool", f"no tool named {name}", available=sorted(TOOLS))
 
-    # TypeError：有些模型會把 arguments 送成 null
     try:
         args = json.loads(arguments)
     except (json.JSONDecodeError, TypeError) as exc:

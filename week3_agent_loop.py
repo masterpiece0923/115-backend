@@ -88,13 +88,11 @@ def run(task):
         message = call_model(messages)
         calls = message.get("tool_calls") or []
 
-        # 停止條件看 tool_calls，不看 content：兩者可能同時有值
         if not calls:
             print(f"step {step} final  messages {before}  stop: no tool_calls")
             print("reply:", message.get("content"))
             return message.get("content")
 
-        # 先放原樣的 assistant，再放對應的 tool，下一輪 id 才對得上
         messages.append(message)
         for call in calls:
             result = dispatch(call["function"]["name"], call["function"]["arguments"])
